@@ -16,8 +16,7 @@ FetchContent_Declare(JUCE
 # SOURCE_SUBDIR inexistente evita que o CMake tente add_subdirectory().
 FetchContent_Declare(TinySoundFont
     GIT_REPOSITORY https://github.com/schellingb/TinySoundFont.git
-    GIT_TAG        master
-    GIT_SHALLOW    ON
+    GIT_TAG        HEAD
     SOURCE_SUBDIR  _nao_existe_)
 
 FetchContent_MakeAvailable(JUCE TinySoundFont)
