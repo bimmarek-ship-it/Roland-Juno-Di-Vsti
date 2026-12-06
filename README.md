@@ -3,6 +3,8 @@
 Instrumento **VST3 (Windows x64)** + Standalone com o painel frontal do Roland JUNO-Di recriado em vetor
 (mesmas posições de knobs, botões, display, dial e teclado de 61 teclas, medidas sobre as figuras do manual).
 Motor de som: **SoundFont (.sf2)** via TinySoundFont. Interface: JUCE 7.
+<img width="1438" height="449" alt="Juno Di" src="https://github.com/user-attachments/assets/a6d87e0c-eec2-446e-ae8b-574168c81212" />
+
 
 ## O que funciona
 
