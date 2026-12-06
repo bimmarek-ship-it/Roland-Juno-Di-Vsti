@@ -1,0 +1,37 @@
+# AppVeyor - build do JunoDi VST (VST3 + Standalone) para Windows x64
+version: 0.1.{build}
+image: Visual Studio 2022
+platform: x64
+configuration: Release
+clone_depth: 1
+
+build_script:
+  - cmd: cmake --version
+  - cmd: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+  - cmd: cmake --build build --config Release --parallel
+
+after_build:
+  - ps: |
+      $vst3 = Get-ChildItem -Path build -Recurse -Directory -Filter "*.vst3" | Select-Object -First 1
+      if ($vst3) { Compress-Archive -Path $vst3.FullName -DestinationPath "JunoDiVST-VST3-win64-$env:APPVEYOR_BUILD_VERSION.zip" }
+      $sa = Get-ChildItem -Path build -Recurse -Filter "*.exe" | Where-Object { $_.FullName -match "Standalone" } | Select-Object -First 1
+      if ($sa) { Compress-Archive -Path $sa.FullName -DestinationPath "JunoDiVST-Standalone-win64-$env:APPVEYOR_BUILD_VERSION.zip" }
+
+artifacts:
+  - path: 'JunoDiVST-VST3-win64-*.zip'
+    name: VST3
+  - path: 'JunoDiVST-Standalone-win64-*.zip'
+    name: Standalone
+
+# Para publicar release automaticamente ao criar uma tag (git tag v0.1.0 && git push --tags):
+# 1) gere um token do GitHub (permissao "repo"), 2) criptografe em
+#    https://ci.appveyor.com/tools/encrypt, 3) cole abaixo e descomente.
+#deploy:
+#  - provider: GitHub
+#    release: JunoDiVST-$(APPVEYOR_REPO_TAG_NAME)
+#    auth_token:
+#      secure: COLE_AQUI_O_TOKEN_CRIPTOGRAFADO
+#    artifact: VST3,Standalone
+#    draft: false
+#    on:
+#      APPVEYOR_REPO_TAG: true
