@@ -575,10 +575,10 @@ void JunoDiAudioProcessorEditor::drawPanel (Graphics& g)
     txt (g, "GENERAL\nMIDI 2", 2745.f, 342.f, 10.f, white, true, Justification::centred, 60.f);
 
     // rotulos dos knobs e botoes
-    for (auto& k : knobs)
+    for (auto& k : panel::knobs)
         if (String (k.label).isNotEmpty())
             txt (g, k.label, k.x, k.y - k.r - 24.f, 12.f, white, true, Justification::centred, 110.f);
-    for (auto& d : buttons)
+    for (auto& d : panel::buttons)
         if (String (d.label).isNotEmpty() && String (d.id) != "preview")
             g.setColour (white), g.setFont (Font (10.5f, Font::bold)),
             g.drawFittedText (d.label, Rectangle<int> ((int) (d.x - 60.f), (int) (d.y - d.h * 0.5f - 34.f), 120, 31),
